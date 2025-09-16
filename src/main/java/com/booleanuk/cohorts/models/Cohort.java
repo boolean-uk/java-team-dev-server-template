@@ -1,8 +1,11 @@
 package com.booleanuk.cohorts.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @NoArgsConstructor
 @Data
@@ -13,7 +16,27 @@ public class Cohort {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+
+    @ManyToMany
+    @JsonIgnoreProperties("cohorts")
+    @JoinTable(name = "cohort_course",
+            joinColumns = @JoinColumn(name = "cohort_id"),
+            inverseJoinColumns = @JoinColumn(name = "course_id")
+    )
+    private List<Course> cohort_courses;
+
+    @OneToMany(mappedBy = "cohort", fetch = FetchType.LAZY)
+    @JsonIgnoreProperties("users")
+    private List<User> users;
+
+
     public Cohort(int id) {
         this.id = id;
+    }
+
+    @Override
+    public String toString(){
+
+        return "Cohort Id: " + this.id;
     }
 }

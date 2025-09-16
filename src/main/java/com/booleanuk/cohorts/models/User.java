@@ -30,6 +30,7 @@ public class User {
 
     // The AuthController uses a built-in class for Users that expects a Username, we don't use it elsewhere in the code.
     @Transient
+    @Size(min = 7, max = 50, message = "Username must be between 7 and 50 characters")
     private String username = this.email;
 
     @NotBlank
@@ -42,8 +43,14 @@ public class User {
 
     @ManyToOne
     @JoinColumn(name = "cohort_id", nullable = true)
-    @JsonIgnoreProperties("users")
+    @JsonIgnoreProperties({"users","cohort_courses"})
     private Cohort cohort;
+
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "profile_id")
+    @JsonIgnoreProperties("user")
+    private Profile profile;
 
     public User(String email, String password) {
         this.email = email;
@@ -54,5 +61,11 @@ public class User {
         this.email = email;
         this.password = password;
         this.cohort = cohort;
+    }
+    public User(String email, String password, Cohort cohort, Profile profile) {
+        this.email = email;
+        this.password = password;
+        this.cohort = cohort;
+        this.profile = profile;
     }
 }
