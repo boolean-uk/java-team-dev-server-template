@@ -36,4 +36,7 @@ out/
 ### VS Code ###
 .vscode/
 
+### Project specific
 application.yml
+build
+.DS_Store
